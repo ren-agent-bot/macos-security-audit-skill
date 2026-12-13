@@ -1,0 +1,3 @@
+# Startup items and scheduled jobs
+
+- In System Settings → General → Login Items & Extensions, examine Open at Login, App Background Activity, and relevant extension categories. Inspect `~/Library/LaunchAgents`, `/Library/LaunchAgents`, and `/Library/LaunchDaemons` for third-party jobs. Read plist labels, executables, and trigger keys, and check the relevant `launchctl print` domain (example: `gui/<uid>/<label>` or `system/<label>`). List the current user's `crontab -l` separately. For a system-wide request, check system cron entries and root or other users' crontabs when access permits. A stopped cron or launchd job can still be scheduled.
