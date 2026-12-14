@@ -11,4 +11,25 @@ For duplicate names, verify position or another visible identifier immediately b
 
 Report what was found, what changed, and what remains unverified. If a setting reverts or produces unexpected effects, stop repeating the change and recheck the page and the exact target before further action.
 
+## Administrator actions from a remote shell
+
+An administrator password dialog raised over SSH does not reach the GUI
+session: `osascript -e 'do shell script "..." with administrator privileges'`
+fails immediately, and `launchctl asuser` is blocked. Do not retry either.
+Instead, write a `.command` file that runs the approved script with `sudo`
+and tees output to a log file, open it in the GUI session (`open file.command`
+over SSH works), and let the user type the password in that Terminal window.
+Read the log afterwards to verify, then delete the script, `.command`, and
+log. The system TCC database is unreadable even as root; to audit system
+grants, the user grants Terminal Full Disk Access, the query runs inside
+Terminal the same way, and the grant is removed afterwards.
+
+A `.command` window does not close itself when the script finishes.
+AppleScript `close` on that window returns success without closing it, and
+the profile's "When the shell exits" setting (even "Close the window", set
+in Terminal Settings) did not close completed `.command` windows either
+(both verified on macOS 26). Plan for the leftover window: after reading
+the log, close Terminal only if it was opened solely for this task and no
+other windows matter, otherwise tell the user the window is theirs to close.
+
 Apple reference: [Login Items & Extensions](https://support.apple.com/en-gb/guide/mac-help/-mtusr003/mac).
